@@ -1,0 +1,9 @@
+{
+  "name": "ollama-qwen-chat-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local chat UI for Ollama qwen2.5-coder:3b with image attachments.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

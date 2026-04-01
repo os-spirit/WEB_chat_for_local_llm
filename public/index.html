@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ollama Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <p class="eyebrow">Local AI</p>
+          <h1>Ollama Chat</h1>
+          <p class="brand-copy">
+            Чат для локальной модели с поддержкой вложений и чистым интерфейсом.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">Модель</p>
+          <p class="info-value" id="modelName">Загрузка...</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">Картинки</p>
+          <p class="info-value" id="imageMode">Проверка...</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">Масштаб кода</p>
+          <div class="code-scale-control">
+            <input id="codeScaleInput" type="range" min="80" max="140" step="5" value="100" />
+            <p class="info-value" id="codeScaleValue">100%</p>
+          </div>
+        </div>
+
+        <button class="secondary-button" id="clearChatButton" type="button">
+          Очистить чат
+        </button>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Чат</p>
+            <h2>Диалог с `qwen2.5-coder:3b`</h2>
+          </div>
+          <div class="status-pill" id="statusPill">Готов</div>
+        </header>
+
+        <section class="message-list" id="messageList"></section>
+
+        <section class="composer-card">
+          <div class="warning-banner" id="warningBanner" hidden></div>
+
+          <div class="image-preview-list" id="imagePreviewList"></div>
+
+          <label class="upload-row" for="imageInput">
+            <span>Загрузить изображения</span>
+            <input id="imageInput" type="file" accept="image/*" multiple />
+          </label>
+
+          <textarea
+            id="messageInput"
+            class="composer-input"
+            rows="5"
+            placeholder="Напишите сообщение. Enter отправляет, Shift+Enter переносит строку."
+          ></textarea>
+
+          <div class="composer-actions">
+            <p class="hint-text">
+              Если модель без vision, картинки останутся как вложения в интерфейсе, но не будут анализироваться.
+            </p>
+            <button class="primary-button" id="sendButton" type="button">Отправить</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-meta">
+          <span class="message-role"></span>
+          <span class="message-status" hidden aria-hidden="true"></span>
+        </div>
+        <div class="message-body"></div>
+        <div class="message-images"></div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
